@@ -1,3 +1,7 @@
+# Backend-local ignore rules.
+# The root .gitignore is the source of truth for the whole monorepo and already
+# covers everything below; this file is kept so backend/ stays protected on its own.
+
 # Virtual environment
 .venv/
 venv/

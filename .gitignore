@@ -3,7 +3,13 @@
 # =========================================
 .DS_Store
 Thumbs.db
-desktop.ini
+[Dd]esktop.ini
+
+# Editor temp / backup files
+*~
+*.swp
+*.swo
+*.bak
 
 # =========================================
 # IDE (IntelliJ / VS Code)
@@ -13,14 +19,25 @@ desktop.ini
 *.iws
 *.ipr
 out/
-.vscode/
+# VS Code: personal settings ignored; shared files can be re-included below
+.vscode/*
+!.vscode/extensions.json
 
 # =========================================
-# Environment variables
+# Environment variables & secrets
 # =========================================
+# Applies in every directory (root, frontend/, backend/, ai/).
+# .env.* also covers .env.local, .env.development.local, .env.production.local.
+# The negation must stay AFTER .env.* so that .env.example remains tracked.
 .env
 .env.*
 !.env.example
+
+# Private keys / certificates
+*.pem
+*.key
+*.p12
+*.pfx
 
 # =========================================
 # Node.js / Frontend (React, Vite)
@@ -47,6 +64,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .eggs/
+*.whl
 .venv/
 venv/
 env/
@@ -70,15 +88,18 @@ htmlcov/
 *.pkl
 *.joblib
 *.tflite
-models/
-checkpoints/
-weights/
-runs/
+
+# AI artifact directories (anchored to ai/ so that source folders such as
+# backend/app/models/ or frontend/src/data/ are NOT ignored)
+ai/models/
+ai/checkpoints/
+ai/weights/
+ai/runs/
+ai/outputs/
 
 # Datasets
 ai/data/
-data/
-datasets/
+ai/datasets/
 *.zip
 *.tar
 *.tar.gz
