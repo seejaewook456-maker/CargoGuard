@@ -1,0 +1,37 @@
+# Backend-local ignore rules.
+# The root .gitignore is the source of truth for the whole monorepo and already
+# covers everything below; this file is kept so backend/ stays protected on its own.
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build / distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+*.whl
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
